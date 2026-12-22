@@ -145,7 +145,7 @@ def same(a, b):
 
 def replay(value, files):
     """Reads the publisher's files again: hashes, spans, visible words and raw links."""
-    problems, missing = [], []
+    problems, missing, unconfirmed = [], [], []
     for i, edition in enumerate(value["editions"]):
         at = f"/editions/{i}"
         if "manifest" in edition and edition["manifest"]["fingerprint"] not in files:
@@ -163,14 +163,19 @@ def replay(value, files):
             if words != observed["words"]:
                 problems.append(f"{at}/{name}/words: not the visible words")
             if "link" not in observed:
-                if marked(document, observed):
-                    problems.append(f"{at}/{name}/link: left out, but the file marks the reference")
+                tags = tags_at(document, observed["reference_span"])
+                if tags is None:
+                    unconfirmed.append(f"{at}/{name}/link: none given, and the file isn't XML")
+                elif tags:
+                    unconfirmed.append(f"{at}/{name}/link: none given, and one of these tags may be it: {', '.join(tags)}")
             elif observed["link"]["raw"] not in raw:
                 problems.append(f"{at}/{name}/link/raw: not in the reference")
     if problems:
         raise Refused("evidence_mismatch", problems)
     if missing:
         raise Refused("evidence_missing", missing)
+    if unconfirmed:
+        raise Refused("link_unconfirmed", unconfirmed)
 
 
 def read(fragment):
@@ -186,35 +191,25 @@ def read(fragment):
     return " ".join("".join(words).split()), raw
 
 
-def marked(document, observed):
-    """Whether a tag with attributes lies in the reference, or closely around it inside the unit."""
-    unit, reference = observed["span"], observed["reference_span"]
-    opened, found = [], []
+def tags_at(document, span):
+    """The names of the tags with attributes that lie in the span or hold any of it, or None where the file isn't XML."""
+    opened, names = [], set()
     parser = xml.parsers.expat.ParserCreate()
 
-    def position():
-        return unit["start"] + parser.CurrentByteIndex - len(b"<x>")
-
-    def start(_, attributes):
-        opened.append((position(), bool(attributes), []))
-
-    def words(text):
-        for element in opened:
-            element[2].append(text)
+    def start(name, attributes):
+        opened.append((parser.CurrentByteIndex, name, attributes))
 
     def end(_):
-        begin, has_attributes, held_words = opened.pop()
-        inside = reference["start"] <= begin < reference["end"]
-        around = len(opened) > 1 and begin < reference["start"] and position() >= reference["end"]
-        same_words = " ".join("".join(held_words).split()) == observed["words"]
-        found.append(has_attributes and (inside or (around and same_words)))
+        begin, name, attributes = opened.pop()
+        if attributes and begin < span["end"] and (begin >= span["start"] or parser.CurrentByteIndex > span["start"]):
+            names.add(name)
 
-    parser.StartElementHandler, parser.CharacterDataHandler, parser.EndElementHandler = start, words, end
+    parser.StartElementHandler, parser.EndElementHandler = start, end
     try:
-        parser.Parse(b"<x>" + document[unit["start"] : unit["end"]] + b"</x>", True)
+        parser.Parse(document, True)
     except xml.parsers.expat.ExpatError:
-        return True
-    return any(found)
+        return None
+    return sorted(names)
 
 
 def held(folder):
@@ -343,7 +338,7 @@ def main(arguments):
     files = held(arguments[1]) if len(arguments) > 1 else None
     outcome, problems = answer(pathlib.Path(arguments[0]).read_bytes(), files)
     print("\n".join([outcome, *problems]))
-    return {"valid": 0, "replayed": 0, "evidence_missing": 2}.get(outcome, 1)
+    return {"valid": 0, "replayed": 0, "evidence_missing": 2, "link_unconfirmed": 2}.get(outcome, 1)
 
 
 if __name__ == "__main__":

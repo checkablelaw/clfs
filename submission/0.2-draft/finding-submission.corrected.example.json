@@ -15,7 +15,7 @@
       "retrieved_at": "2026-12-22T09:15:00Z",
       "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/r9.xml",
       "manifest": {
-        "fingerprint": "sha256:f02b93ffe02b0e35791ae59ebf23f389d175620c0cd2b98619eec6345c58bbb9",
+        "fingerprint": "sha256:f2ef42ccf686b921e25a7276c72322386505cfd7a6a59c0e7882c64ffed48346",
         "retrieved_at": "2026-12-22T09:14:00Z",
         "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/manifest.xml"
       },
@@ -77,24 +77,6 @@
               }
             }
           }
-        },
-        {
-          "unit": {
-            "kind": "article",
-            "number": "9",
-            "paragraph": "4"
-          },
-          "span": {
-            "start": 803,
-            "end": 888,
-            "fingerprint": "sha256:ab0a2d53146d03584301a3b5bcb23e28bcdd63924818d61613f3ce2be3b06e21"
-          },
-          "reference_span": {
-            "start": 861,
-            "end": 879,
-            "fingerprint": "sha256:f8a53eb515a212a739e0972491eb4d89ccc452cfdbdf3dc066564977c5a62d74"
-          },
-          "words": "Article 3"
         }
       ]
     },
@@ -106,7 +88,7 @@
       "retrieved_at": "2026-12-22T09:15:00Z",
       "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/r12.xml",
       "manifest": {
-        "fingerprint": "sha256:f02b93ffe02b0e35791ae59ebf23f389d175620c0cd2b98619eec6345c58bbb9",
+        "fingerprint": "sha256:f2ef42ccf686b921e25a7276c72322386505cfd7a6a59c0e7882c64ffed48346",
         "retrieved_at": "2026-12-22T09:14:00Z",
         "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/manifest.xml"
       },
@@ -168,24 +150,6 @@
               }
             }
           }
-        },
-        {
-          "unit": {
-            "kind": "article",
-            "number": "9",
-            "paragraph": "4"
-          },
-          "span": {
-            "start": 803,
-            "end": 888,
-            "fingerprint": "sha256:ab0a2d53146d03584301a3b5bcb23e28bcdd63924818d61613f3ce2be3b06e21"
-          },
-          "reference_span": {
-            "start": 861,
-            "end": 879,
-            "fingerprint": "sha256:f8a53eb515a212a739e0972491eb4d89ccc452cfdbdf3dc066564977c5a62d74"
-          },
-          "words": "Article 3"
         }
       ]
     }

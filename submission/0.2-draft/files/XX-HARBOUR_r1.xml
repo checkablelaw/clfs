@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up law of Examplia, for tests only. An early edition, without marked links or numbers in tags. -->
+<act>
+  <title>Harbour Act of Port Évrane</title>
+  <article>
+    <number>3</number>
+    <p>A ship pays a harbour fee of 25 crowns.</p>
+  </article>
+  <article>
+    <number>9</number>
+    <p>The fee of Article 13 is due on arrival.</p>
+  </article>
+  <article>
+    <number>13</number>
+    <p>A moored ship shows a white light at night.</p>
+  </article>
+</act>

@@ -1,0 +1,65 @@
+{
+  "contract": "checkablelaw.finding-submission/0.2-draft",
+  "submission_id": "c4a7e6d2-8b19-4f05-a3de-61f0b7c2985e",
+  "test": true,
+  "fictional": true,
+  "register": "examplia-gazette",
+  "jurisdiction": "xx",
+  "regulation": "XX-HARBOUR",
+  "editions": [
+    {
+      "rendition": "r1",
+      "as_of": "1999-01-01",
+      "as_known_on": "2026-12-22",
+      "fingerprint": "sha256:b5c16a0c6e30c61de42e1f704a4ecffcc92c178ce83ee18cd5fc6cbe851b1553",
+      "retrieved_at": "2026-12-22T09:15:00Z",
+      "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/r1.xml",
+      "manifest": {
+        "fingerprint": "sha256:f2ef42ccf686b921e25a7276c72322386505cfd7a6a59c0e7882c64ffed48346",
+        "retrieved_at": "2026-12-22T09:14:00Z",
+        "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/manifest.xml"
+      },
+      "reported": {
+        "unit": {
+          "kind": "article",
+          "number": "9"
+        },
+        "span": {
+          "start": 337,
+          "end": 384,
+          "fingerprint": "sha256:621195471a9498e687761da00e21e731d151dce4ef740820f94a73d40fbe7da0"
+        },
+        "reference_span": {
+          "start": 351,
+          "end": 361,
+          "fingerprint": "sha256:72d72fafae6048a49a263fa1c7314a48a76578848368e4d4446de3e061ad1919"
+        },
+        "words": "Article 13"
+      }
+    }
+  ],
+  "proposed_target": {
+    "target": {
+      "register": "examplia-gazette",
+      "regulation": "XX-HARBOUR",
+      "unit": {
+        "kind": "article",
+        "number": "3"
+      }
+    },
+    "reasoning": "Article 3 sets the fee. Article 13 is about lights.",
+    "sources": [
+      {
+        "url": "https://parliament.examplia.example/harbour-act/notes",
+        "retrieved_at": "2026-12-22T09:30:00Z",
+        "quote": "Article 9 sets the day on which the fee of Article 3 falls due."
+      }
+    ]
+  },
+  "report": "Article 9 cites Article 13 for the fee. Article 3 sets the fee.",
+  "origin": {
+    "type": "issue",
+    "repository": "examplia/private-harbour-notes",
+    "number": 12
+  }
+}
