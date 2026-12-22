@@ -1,5 +1,5 @@
 [
-  {"name": "the example", "expect": "valid", "fingerprint": "sha256:824ffd182cd2567b7c66b25a4c7a59214dec5d0a14c0aa0dfbe220e846d49f96"},
+  {"name": "the example", "expect": "valid", "fingerprint": "sha256:161bd162c6c80f6438e3b6ef0cfb27493c6fe734e05dfe1738f106587479ffd6"},
   {"name": "no links at all", "change": [{"at": "/origin"}, {"at": "/evidence"}, {"at": "/proposed_fix"}], "expect": "valid"},
   {"name": "one line", "change": [{"at": "/evidence/0/lines/end", "to": 8}], "expect": "valid"},
   {"name": "a CLF ID", "change": [{"at": "/clf", "to": "CLF-TEST-2026-0001"}], "expect": "invalid_submission", "at": "/clf"},
@@ -11,7 +11,8 @@
   {"name": "an article with a letter", "change": [{"at": "/citation/article", "to": "12a"}], "expect": "invalid_submission", "at": "/citation/article"},
   {"name": "a blank report", "change": [{"at": "/report", "to": " "}], "expect": "invalid_submission", "at": "/report"},
   {"name": "lines backwards", "change": [{"at": "/evidence/0/lines/end", "to": 7}], "expect": "invalid_submission", "at": "/evidence/0/lines"},
-  {"name": "the same evidence twice, after a rename", "change": [{"at": "/evidence/-1", "copy": 0}, {"at": "/evidence/2/repository", "to": "examplia/renamed"}], "expect": "invalid_submission", "at": "/evidence/2"},
+  {"name": "the same evidence twice, after a rename", "change": [{"at": "/evidence/0/repository_id", "to": 9007199254740991}, {"at": "/evidence/-1", "copy": 0}, {"at": "/evidence/2/repository", "to": "examplia/renamed"}], "expect": "invalid_submission", "at": "/evidence/2"},
+  {"name": "the same path in another repository", "change": [{"at": "/evidence/0/repository_id", "to": 9007199254740991}, {"at": "/evidence/-1", "copy": 0}, {"at": "/evidence/2/repository", "to": "examplia/renamed"}, {"at": "/evidence/2/repository_id", "to": 9007199254740990}], "expect": "valid"},
   {"name": "a member given twice", "replace": ["\"test\": true", "\"test\": true, \"test\": true"], "expect": "invalid_json"},
   {"name": "another version", "replace": ["submission/0.1-draft", "submission/0.2-draft"], "expect": "unsupported_contract"}
 ]

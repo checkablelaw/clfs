@@ -18,7 +18,7 @@ CONTRACT = "checkablelaw.finding-submission/0.2-draft"
 MAX_BODY = 65536
 PINNED = {
     "finding-submission.schema.json": "d9b00caef2eab2bfef5cfcbf354f2696f09869c2f0b94037becca7228095fde6",
-    "finding-submission.example.json": "5fe207f2272dd88ac4619ae8508bf3f69d17548fd83392cb2fa0d5eaa8f3262a",
+    "finding-submission.example.json": "e88be4d4143a5b47e33b43e0fbe44490ebb110bb9cbe616805a0c097c9a7da50",
 }
 
 
@@ -304,7 +304,7 @@ def run_cases(cli):
 
     old, new = DRAFTS / "0.1-draft", DRAFTS / "0.2-draft"
     for name, wanted in PINNED.items():
-        report(f"0.1 {name} is the file of checkablelaw/cli at f3ab0d1", wanted, hashlib.sha256((old / name).read_bytes()).hexdigest())
+        report(f"0.1 {name} is the file of checkablelaw/cli at 763477e", wanted, hashlib.sha256((old / name).read_bytes()).hexdigest())
     for case in json.loads((old / "cases.json").read_bytes()):
         error, problems, print_ = cli_answer(cli, changed(old, case))
         compare(f"0.1 {case['name']}", case, error, problems)

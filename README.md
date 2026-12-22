@@ -12,7 +12,7 @@ A CLF is one Checkable Law Finding with its own ID. A submission is the private 
 
 | Format | What it holds | State |
 |---|---|---|
-| `checkablelaw.finding-submission/0.1-draft` | One private report on made-up law | [Here](submission/0.1-draft), unchanged from [Checkable CLI at `f3ab0d1`](https://github.com/checkablelaw/cli/tree/f3ab0d19e84581572a6899e9a70c0c46b89548af). `check` takes it |
+| `checkablelaw.finding-submission/0.1-draft` | One private report on made-up law | [Here](submission/0.1-draft), unchanged from [Checkable CLI at `763477e`](https://github.com/checkablelaw/cli/tree/763477e5dd082aacb5ab5195e5689d09b6954bbe). `check` takes it |
 | `checkablelaw.finding-submission/0.2-draft` | One private report on real or made-up law, with the evidence per edition | [Here](submission/0.2-draft/README.md), a proposal. `check` refuses it |
 | `checkablelaw-finding/0.2-draft` | One cleared, public revision of a finding, with its ID | Not in this repository |
 
@@ -20,10 +20,10 @@ The last two are separate formats with the same version number. A submission nev
 
 ## Check it
 
-You need Python 3.10 or later, Rust 1.88 or later, and `check` from Checkable CLI at `f3ab0d1`:
+You need Python 3.10 or later, Rust 1.88 or later, and `check` from Checkable CLI at `763477e`:
 
 ```sh
-cargo install --locked --git https://github.com/checkablelaw/cli --rev f3ab0d19e84581572a6899e9a70c0c46b89548af checkable-cli
+cargo install --locked --git https://github.com/checkablelaw/cli --rev 763477e5dd082aacb5ab5195e5689d09b6954bbe checkable-cli
 check/run
 ```
 
@@ -31,7 +31,7 @@ If `check` isn't on your path, set `CHECK` to where it is. The first run downloa
 
 `check/run` runs every case in the two `cases.json` files. It also:
 
-- compares the 0.1 schema and example with their SHA-256 at `f3ab0d1`;
+- compares the 0.1 schema and example with their SHA-256 at `763477e`;
 - has `check finding validate` answer the 0.1 cases, and refuse the 0.2 examples;
 - has `check law` hash the 0.2 evidence again, with each linked reference rewritten as a VLRS reference.
 
