@@ -1,0 +1,217 @@
+{
+  "contract": "checkablelaw.finding-submission/0.2-draft",
+  "submission_id": "b81f2c07-5d3e-4a96-9c42-e07a1d6f3b58",
+  "test": true,
+  "fictional": true,
+  "register": "examplia-gazette",
+  "jurisdiction": "xx",
+  "regulation": "XX-HARBOUR",
+  "editions": [
+    {
+      "rendition": "r9",
+      "as_of": "2024-01-01",
+      "as_known_on": "2026-12-22",
+      "fingerprint": "sha256:a886bff7f9ad8c6fa7eee9963bd2fe1520848c68561fce9c14f40fb8c06aa716",
+      "retrieved_at": "2026-12-22T09:15:00Z",
+      "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/r9.xml",
+      "manifest": {
+        "fingerprint": "sha256:f02b93ffe02b0e35791ae59ebf23f389d175620c0cd2b98619eec6345c58bbb9",
+        "retrieved_at": "2026-12-22T09:14:00Z",
+        "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/manifest.xml"
+      },
+      "reported": {
+        "unit": {
+          "kind": "article",
+          "number": "9",
+          "paragraph": "2"
+        },
+        "span": {
+          "start": 577,
+          "end": 682,
+          "fingerprint": "sha256:fdebc7a8164cc89a4b351f35149dbdb52e9ddeab5a796c7e392444fc752942a8"
+        },
+        "reference_span": {
+          "start": 602,
+          "end": 659,
+          "fingerprint": "sha256:78a04326dc2b1057fb50b2b4907dfa91cc7a240e783e8b9eda1d13c9982784d5"
+        },
+        "words": "Article 3",
+        "link": {
+          "raw": "act=XX-HARBOUR&art=13",
+          "target": {
+            "register": "examplia-gazette",
+            "regulation": "XX-HARBOUR",
+            "unit": {
+              "kind": "article",
+              "number": "13"
+            }
+          }
+        }
+      },
+      "controls": [
+        {
+          "unit": {
+            "kind": "article",
+            "number": "9",
+            "paragraph": "3"
+          },
+          "span": {
+            "start": 687,
+            "end": 798,
+            "fingerprint": "sha256:63fb66401e2eaf0c86c0713bba1e5a12e86e4854d59ca68f59fb71ab3a4ba470"
+          },
+          "reference_span": {
+            "start": 743,
+            "end": 793,
+            "fingerprint": "sha256:4fdace79c76888188cdd7dc32d098319aa64e969841d72182c10be625af05dc8"
+          },
+          "words": "Article 5",
+          "link": {
+            "raw": "act=XX-HARBOUR&art=5",
+            "target": {
+              "register": "examplia-gazette",
+              "regulation": "XX-HARBOUR",
+              "unit": {
+                "kind": "article",
+                "number": "5"
+              }
+            }
+          }
+        },
+        {
+          "unit": {
+            "kind": "article",
+            "number": "9",
+            "paragraph": "4"
+          },
+          "span": {
+            "start": 803,
+            "end": 888,
+            "fingerprint": "sha256:ab0a2d53146d03584301a3b5bcb23e28bcdd63924818d61613f3ce2be3b06e21"
+          },
+          "reference_span": {
+            "start": 861,
+            "end": 879,
+            "fingerprint": "sha256:f8a53eb515a212a739e0972491eb4d89ccc452cfdbdf3dc066564977c5a62d74"
+          },
+          "words": "Article 3"
+        }
+      ]
+    },
+    {
+      "rendition": "r12",
+      "as_of": "2025-02-01",
+      "as_known_on": "2026-12-22",
+      "fingerprint": "sha256:b352cd6cd6e363ba7e59df0aae74f1f0dea9865ccc6c2710fd6a36e462e2f2bf",
+      "retrieved_at": "2026-12-22T09:15:00Z",
+      "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/r12.xml",
+      "manifest": {
+        "fingerprint": "sha256:f02b93ffe02b0e35791ae59ebf23f389d175620c0cd2b98619eec6345c58bbb9",
+        "retrieved_at": "2026-12-22T09:14:00Z",
+        "publisher_url": "https://gazette.examplia.example/XX-HARBOUR/manifest.xml"
+      },
+      "reported": {
+        "unit": {
+          "kind": "article",
+          "number": "9",
+          "paragraph": "2"
+        },
+        "span": {
+          "start": 578,
+          "end": 682,
+          "fingerprint": "sha256:090374689142466a064f531081c7c5eeba73dbd39f320ade7996068a54d2a7a6"
+        },
+        "reference_span": {
+          "start": 603,
+          "end": 659,
+          "fingerprint": "sha256:5586e9de5d8a5dd4f6061979fb2d9ef2bd455ff5be4551e54cf746568569fc01"
+        },
+        "words": "Article 3",
+        "link": {
+          "raw": "act=XX-HARBOUR&art=3",
+          "target": {
+            "register": "examplia-gazette",
+            "regulation": "XX-HARBOUR",
+            "unit": {
+              "kind": "article",
+              "number": "3"
+            }
+          }
+        }
+      },
+      "controls": [
+        {
+          "unit": {
+            "kind": "article",
+            "number": "9",
+            "paragraph": "3"
+          },
+          "span": {
+            "start": 687,
+            "end": 798,
+            "fingerprint": "sha256:63fb66401e2eaf0c86c0713bba1e5a12e86e4854d59ca68f59fb71ab3a4ba470"
+          },
+          "reference_span": {
+            "start": 743,
+            "end": 793,
+            "fingerprint": "sha256:4fdace79c76888188cdd7dc32d098319aa64e969841d72182c10be625af05dc8"
+          },
+          "words": "Article 5",
+          "link": {
+            "raw": "act=XX-HARBOUR&art=5",
+            "target": {
+              "register": "examplia-gazette",
+              "regulation": "XX-HARBOUR",
+              "unit": {
+                "kind": "article",
+                "number": "5"
+              }
+            }
+          }
+        },
+        {
+          "unit": {
+            "kind": "article",
+            "number": "9",
+            "paragraph": "4"
+          },
+          "span": {
+            "start": 803,
+            "end": 888,
+            "fingerprint": "sha256:ab0a2d53146d03584301a3b5bcb23e28bcdd63924818d61613f3ce2be3b06e21"
+          },
+          "reference_span": {
+            "start": 861,
+            "end": 879,
+            "fingerprint": "sha256:f8a53eb515a212a739e0972491eb4d89ccc452cfdbdf3dc066564977c5a62d74"
+          },
+          "words": "Article 3"
+        }
+      ]
+    }
+  ],
+  "proposed_target": {
+    "target": {
+      "register": "examplia-gazette",
+      "regulation": "XX-HARBOUR",
+      "unit": {
+        "kind": "article",
+        "number": "3"
+      }
+    },
+    "reasoning": "The words name Article 3, which sets the fee. Article 13 is about lights.",
+    "sources": [
+      {
+        "url": "https://parliament.examplia.example/harbour-act/notes",
+        "retrieved_at": "2026-12-22T09:30:00Z",
+        "quote": "Article 9 sets the day on which the fee of Article 3 falls due."
+      }
+    ]
+  },
+  "report": "In article 9(2) of edition r9 the words say Article 3, but the link goes to article 13. Edition r12 links to article 3.",
+  "origin": {
+    "type": "issue",
+    "repository": "examplia/private-harbour-notes",
+    "number": 12
+  }
+}

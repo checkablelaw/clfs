@@ -1,0 +1,12 @@
+#!/bin/bash
+# usage: check/run                              every case of both drafts; needs check from checkablelaw/cli
+#        check/run <submission.json>            the form of one 0.2 draft submission
+#        check/run <submission.json> <folder>   the same, then its evidence against the publisher's files in the folder
+# Exit: 0 when it holds, 1 when it is refused, 2 when it could not run or a file is missing.
+set -uo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+venv="${CLFS_VENV:-$here/.venv}"
+if [ ! -x "$venv/bin/python" ]; then
+  python3 -m venv "$venv" && "$venv/bin/pip" -q install 'jsonschema==4.26.0' || { rm -rf "$venv"; echo "check/run: could not install jsonschema into $venv" >&2; exit 2; }
+fi
+exec "$venv/bin/python" -I "$here/check.py" "$@"

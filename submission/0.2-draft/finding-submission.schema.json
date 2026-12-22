@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://checkablelaw.org/schema/0.2-draft/finding-submission.schema.json",
+  "title": "Checkable Law finding submission, 0.2 draft",
+  "description": "One private report about one reference in one regulation, with what was observed in each edition. It holds no CLF ID, status, publication choice or duration. Proposal: no client or server takes it.",
+  "type": "object",
+  "required": ["contract", "submission_id", "test", "fictional", "register", "jurisdiction", "regulation", "editions", "report"],
+  "additionalProperties": false,
+  "properties": {
+    "contract": {"const": "checkablelaw.finding-submission/0.2-draft"},
+    "submission_id": {
+      "description": "A random UUID made once, when the draft is made, and kept in the file.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "test": {"description": "True for a rehearsal. A real report says false.", "type": "boolean"},
+    "fictional": {"description": "True for made-up law, which is always a test.", "type": "boolean"},
+    "register": {"description": "The register, by the name its VLRS annex gives it, where it has one.", "$ref": "#/$defs/label"},
+    "jurisdiction": {"description": "ISO 3166 code of the register's jurisdiction, lowercase.", "type": "string", "pattern": "^[a-z]{2}(-[a-z0-9]{1,3})?$"},
+    "regulation": {"description": "The register's identifier for the regulation that holds the reference.", "$ref": "#/$defs/label"},
+    "editions": {
+      "description": "What was observed, per edition. Each speaks for its own as_of day and for no day between two editions.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {"$ref": "#/$defs/edition"}
+    },
+    "proposed_target": {
+      "description": "What the reporter thinks the reference should point at. A reading, never an observation.",
+      "type": "object",
+      "required": ["target", "reasoning"],
+      "additionalProperties": false,
+      "properties": {
+        "target": {"$ref": "#/$defs/target"},
+        "reasoning": {"$ref": "#/$defs/prose"},
+        "sources": {
+          "description": "Documents the reasoning rests on, such as an explanatory memorandum.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["url", "retrieved_at", "quote"],
+            "additionalProperties": false,
+            "properties": {
+              "url": {"$ref": "#/$defs/url"},
+              "retrieved_at": {"$ref": "#/$defs/moment"},
+              "fingerprint": {"description": "SHA-256 of the document's bytes.", "$ref": "#/$defs/fingerprint"},
+              "quote": {"$ref": "#/$defs/prose"}
+            }
+          }
+        }
+      }
+    },
+    "report": {"description": "What is wrong, in the reporter's words.", "$ref": "#/$defs/prose"},
+    "origin": {
+      "description": "Where the reporter came across the fault. It may be a private repository. It proves nothing.",
+      "$ref": "#/$defs/reference"
+    },
+    "evidence": {
+      "description": "What else a reviewer can look at.",
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "proposed_fix": {
+      "description": "A change someone proposes. Merging or closing it changes nothing about the finding.",
+      "$ref": "#/$defs/reference",
+      "properties": {"type": {"enum": ["commit", "pull_request"]}}
+    }
+  },
+  "if": {"properties": {"fictional": {"const": true}}},
+  "then": {"properties": {"test": {"const": true}}},
+  "$defs": {
+    "label": {"type": "string", "maxLength": 200, "pattern": "^\\S(.*\\S)?$"},
+    "prose": {"type": "string", "maxLength": 2000, "pattern": "\\S"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+    "moment": {
+      "description": "A moment in UTC.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]Z$"
+    },
+    "url": {"type": "string", "maxLength": 1000, "pattern": "^https://[^\\s/?#@]+(/[^\\s]*)?$"},
+    "fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+    "span": {
+      "description": "Bytes of the publisher's document, counted from 0, end one past the last byte, with the SHA-256 of those bytes, tags included.",
+      "type": "object",
+      "required": ["start", "end", "fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "start": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+        "end": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "fingerprint": {"$ref": "#/$defs/fingerprint"}
+      }
+    },
+    "unit": {
+      "description": "A unit by the register's own kind and number, with the paragraph where one is meant.",
+      "type": "object",
+      "required": ["kind", "number"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"$ref": "#/$defs/label"},
+        "number": {"$ref": "#/$defs/label"},
+        "paragraph": {"$ref": "#/$defs/label"}
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["register", "regulation", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "register": {"$ref": "#/$defs/label"},
+        "regulation": {"$ref": "#/$defs/label"},
+        "unit": {"$ref": "#/$defs/unit"}
+      }
+    },
+    "observed": {
+      "description": "One reference as the document holds it.",
+      "type": "object",
+      "required": ["unit", "span", "reference_span", "words"],
+      "additionalProperties": false,
+      "properties": {
+        "unit": {"$ref": "#/$defs/unit"},
+        "span": {"description": "The span of the smallest unit named.", "$ref": "#/$defs/span"},
+        "reference_span": {"description": "The span of the reference itself, inside the unit's span.", "$ref": "#/$defs/span"},
+        "words": {"description": "The visible words of the reference, tags removed and white space folded to one space.", "$ref": "#/$defs/prose"},
+        "link": {
+          "description": "The link the register marked. Left out where the reference is plain words.",
+          "type": "object",
+          "required": ["raw", "target"],
+          "additionalProperties": false,
+          "properties": {
+            "raw": {"description": "The attribute that holds the target, after XML unescaping and otherwise unchanged.", "$ref": "#/$defs/prose"},
+            "target": {"description": "What raw names, by the register's own rules, whether or not it is what the words mean.", "$ref": "#/$defs/target"}
+          }
+        }
+      }
+    },
+    "edition": {
+      "type": "object",
+      "required": ["rendition", "as_of", "as_known_on", "fingerprint", "retrieved_at", "reported"],
+      "additionalProperties": false,
+      "properties": {
+        "rendition": {"description": "The register's label for the edition.", "$ref": "#/$defs/label"},
+        "as_of": {"description": "The day whose text in force was asked for.", "$ref": "#/$defs/date"},
+        "as_known_on": {"description": "The day whose view of the register counts: the UTC day the document and the manifest were retrieved, as the reporter states it.", "$ref": "#/$defs/date"},
+        "fingerprint": {"description": "SHA-256 of the document exactly as the publisher served it.", "$ref": "#/$defs/fingerprint"},
+        "retrieved_at": {"$ref": "#/$defs/moment"},
+        "publisher_url": {"$ref": "#/$defs/url"},
+        "manifest": {
+          "description": "The register's list of editions, from which the choice of this one can be replayed. Left out where the register has none.",
+          "type": "object",
+          "required": ["fingerprint", "retrieved_at"],
+          "additionalProperties": false,
+          "properties": {
+            "fingerprint": {"$ref": "#/$defs/fingerprint"},
+            "retrieved_at": {"$ref": "#/$defs/moment"},
+            "publisher_url": {"$ref": "#/$defs/url"}
+          }
+        },
+        "reported": {"description": "The reference the report is about.", "$ref": "#/$defs/observed"},
+        "controls": {
+          "description": "References in the same document that the reporter reads as right.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {"$ref": "#/$defs/observed"}
+        }
+      }
+    },
+    "number": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "repository": {
+      "description": "owner/name on GitHub, public or private.",
+      "type": "string",
+      "maxLength": 140,
+      "pattern": "^[A-Za-z0-9](-?[A-Za-z0-9]){0,38}/[A-Za-z0-9_.-]{1,100}$"
+    },
+    "reference": {
+      "description": "A typed GitHub reference, never a URL. repository_id is GitHub's own number for the repository and outlives a rename.",
+      "type": "object",
+      "required": ["type", "repository"],
+      "properties": {"type": {"enum": ["repository", "commit", "file", "issue", "pull_request", "workflow_run"]}},
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {"type": {"const": "repository"}, "repository": {"$ref": "#/$defs/repository"}, "repository_id": {"$ref": "#/$defs/number"}}
+        },
+        {
+          "required": ["commit"],
+          "additionalProperties": false,
+          "properties": {"type": {"const": "commit"}, "repository": {"$ref": "#/$defs/repository"}, "repository_id": {"$ref": "#/$defs/number"}, "commit": {"$ref": "#/$defs/commit"}}
+        },
+        {
+          "required": ["commit", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "file"},
+            "repository": {"$ref": "#/$defs/repository"},
+            "repository_id": {"$ref": "#/$defs/number"},
+            "commit": {"$ref": "#/$defs/commit"},
+            "path": {"type": "string", "maxLength": 400, "pattern": "^([^./\\\\\\x00-\\x1f][^/\\\\\\x00-\\x1f]*|\\.[^./\\\\\\x00-\\x1f][^/\\\\\\x00-\\x1f]*|\\.\\.[^/\\\\\\x00-\\x1f]+)(/([^./\\\\\\x00-\\x1f][^/\\\\\\x00-\\x1f]*|\\.[^./\\\\\\x00-\\x1f][^/\\\\\\x00-\\x1f]*|\\.\\.[^/\\\\\\x00-\\x1f]+))*$"},
+            "lines": {
+              "type": "object",
+              "required": ["start", "end"],
+              "additionalProperties": false,
+              "properties": {"start": {"$ref": "#/$defs/number"}, "end": {"$ref": "#/$defs/number"}}
+            }
+          }
+        },
+        {
+          "required": ["number"],
+          "additionalProperties": false,
+          "properties": {"type": {"enum": ["issue", "pull_request"]}, "repository": {"$ref": "#/$defs/repository"}, "repository_id": {"$ref": "#/$defs/number"}, "number": {"$ref": "#/$defs/number"}}
+        },
+        {
+          "required": ["run_id"],
+          "additionalProperties": false,
+          "properties": {"type": {"const": "workflow_run"}, "repository": {"$ref": "#/$defs/repository"}, "repository_id": {"$ref": "#/$defs/number"}, "run_id": {"$ref": "#/$defs/number"}, "attempt": {"$ref": "#/$defs/number"}}
+        }
+      ]
+    }
+  }
+}

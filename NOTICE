@@ -1,0 +1,16 @@
+Checkable CLI
+Copyright 2026 The Checkable Law contributors
+
+submission/0.1-draft/finding-submission.schema.json and
+submission/0.1-draft/finding-submission.example.json are copied unchanged from
+https://github.com/checkablelaw/cli at commit
+f3ab0d19e84581572a6899e9a70c0c46b89548af. They are under the Apache License 2.0,
+in check/LICENSE-2.0.txt.
+
+CLFS checker
+Copyright 2026 The Checkable Law contributors
+
+check/check.py and check/run are under the Apache License 2.0, in
+check/LICENSE-2.0.txt. check/run is adapted from checker/run in
+https://github.com/checkablelaw/vlrs, Copyright 2026 The Checkable Law
+contributors, under the same licence.

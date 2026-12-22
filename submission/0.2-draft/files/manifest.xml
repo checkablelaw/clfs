@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up register of Examplia, for tests only. -->
+<editions act="XX-HARBOUR">
+  <edition label="r4" from="2011-03-01" file="XX-HARBOUR_r4.xml"/>
+  <edition label="r9" from="2022-09-01" file="XX-HARBOUR_r9.xml"/>
+  <edition label="r12" from="2025-02-01" file="XX-HARBOUR_r12.xml"/>
+</editions>

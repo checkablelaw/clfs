@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Made-up law of Examplia, for tests only. -->
+<act id="XX-HARBOUR" edition="r4" from="2011-03-01">
+  <title>Harbour Act of Port Évrane</title>
+  <article number="3">
+    <p number="1">A ship pays a harbour fee of 40 crowns.</p>
+  </article>
+  <article number="5">
+    <p number="1">The harbour office keeps a list of arrivals.</p>
+  </article>
+  <article number="9">
+    <p number="1">A ship reports its arrival at the pier “Zuiderhoofd”.</p>
+    <p number="2">The fee of <ref to="act=XX-HARBOUR&amp;art=13">Article
+      3</ref> is due on arrival.</p>
+    <p number="3">The office enters the ship in the list of <ref to="act=XX-HARBOUR&amp;art=5">Article 5</ref>.</p>
+    <p number="4"><s id="9-4">The office may defer the fee of <em>Article 3</em>.</s></p>
+  </article>
+  <article number="13">
+    <p number="1">A moored ship shows a white light at night.</p>
+  </article>
+</act>
