@@ -13,4 +13,5 @@ Copyright 2026 The Checkable Law contributors
 check/check.py and check/run are under the Apache License 2.0, in
 check/LICENSE-2.0.txt. check/run is adapted from checker/run in
 https://github.com/checkablelaw/vlrs, Copyright 2026 The Checkable Law
-contributors, under the same licence.
+contributors, under the same licence. The commands in the code blocks of
+README.md and submission/0.2-draft/README.md are under it too.

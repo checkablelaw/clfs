@@ -41,8 +41,9 @@ It exits 0 when everything passes, 1 when a case fails and 2 when it couldn't ru
 
 | Part | Licence |
 |---|---|
-| The text, the 0.2 schema, the 0.2 examples and made-up law, and both `cases.json` files | [CC BY 4.0](LICENSE.txt) |
+| The text apart from the commands below, the 0.2 schema, the 0.2 examples and made-up law, and both `cases.json` files | [CC BY 4.0](LICENSE.txt) |
 | The checker, `check/check.py` and `check/run` | [Apache License 2.0](check/LICENSE-2.0.txt) |
+| The commands in the code blocks of this README and of `submission/0.2-draft/README.md` | [Apache License 2.0](check/LICENSE-2.0.txt) |
 | The schema and the example of 0.1, copied from Checkable CLI | [Apache License 2.0](check/LICENSE-2.0.txt) |
 
 [NOTICE](NOTICE) holds the copyright lines for the Apache parts. The 0.2 schema takes its definitions `reference`, `number` and `commit` and its field `proposed_fix` from the 0.1 schema. The same rights holders license them here under CC BY 4.0 as well.
